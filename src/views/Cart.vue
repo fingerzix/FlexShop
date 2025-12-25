@@ -48,9 +48,9 @@ const allChecked = ref(false)
 /* keep Montserrat only */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;600&display=swap');
 .cart-root{min-height:100vh;display:flex;flex-direction:column;background:#F5F5F5}
-.cart-canvas{flex:1;display:flex;justify-content:center;min-height:calc(100vh - 164px)}
+.cart-canvas{flex:1;display:flex;justify-content:center;min-height:calc(100vh - 164px);padding-bottom:40px}
 .cart-inner{width:1200px;display:flex;gap:40px;padding:40px 0 0;box-sizing:border-box;align-items:stretch}
-.cart-container{flex:1;background:#FDFDFD;border-top-left-radius:30px;border-top-right-radius:30px;border-bottom-left-radius:0;border-bottom-right-radius:0;padding:30px 36px 0;box-sizing:border-box;min-height:100%}
+.cart-container{flex:1;background:#FDFDFD;border-top-left-radius:30px;border-top-right-radius:30px;border-bottom-left-radius:30px;border-bottom-right-radius:30px;padding:30px 36px 30px;box-sizing:border-box;min-height:100%}
 .cart-header{display:flex;align-items:center;justify-content:space-between}
 .cart-title{font-size:36px;margin:0;font-weight:500}
 .cart-count{font-size:20px;color:#676767}
@@ -70,7 +70,23 @@ const allChecked = ref(false)
 
 @media (max-width:1200px){
   .cart-inner{width:100%;padding:20px}
-  .cart-sidebar{display:none}
+  .cart-sidebar{width:260px;display:flex;order:0;justify-content:center;padding-bottom:0}
+  .cart-container{max-width:calc(100% - 260px)}
+  .summary-box{width:100%;max-width:260px}
+}
+
+@media (max-width:975px){
+  .cart-inner{flex-direction:column;gap:20px;align-items:stretch}
+  .cart-sidebar{order:-1;width:100%;display:flex;justify-content:center;padding-bottom:0}
+  .summary-box{width:100%;max-width:100%}
+  .cart-container{order:0;width:100%;max-width:100%}
+  .cart-canvas{padding-bottom:0}
+}
+
+@media (max-width:768px){
+  .cart-inner{flex-direction:column;gap:20px;align-items:stretch}
+  .cart-container{padding:20px 36px 20px;border-radius:20px;flex:1;min-height:0}
+  .cart-canvas{min-height:auto}
 }
 
 </style>
